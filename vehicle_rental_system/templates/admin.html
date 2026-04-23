@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #6f42c1, #d63384);
+            min-height: 100vh;
+            color: #fff;
+        }
+        .container {
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+        .card {
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        table {
+            color: #fff;
+        }
+        th, td {
+            vertical-align: middle;
+        }
+        .table-responsive {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        h2 {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .btn-back {
+            margin-bottom: 20px;
+        }
+        .customer-card {
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        img {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Back Button -->
+    <a href="/dashboard" class="btn btn-light btn-back">⬅ Back to Dashboard</a>
+
+    <h2>🛠 Admin Dashboard</h2>
+
+    <!-- USERS -->
+    <div class="card mb-4">
+        <h4 class="text-center mb-3">👥 Registered Users</h4>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-striped text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user[0] }}</td>
+                        <td>{{ user[1] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="card mb-4">
+        <h4 class="text-center mb-3">🚗 Bookings Details</h4>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-striped text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Username</th>
+                        <th>Vehicle</th>
+                        <th>Price</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td>{{ b[0] }}</td>
+                        <td>{{ b[1] }}</td>
+                        <td>₹{{ b[2] }}</td>
+                        <td>{{ b[3] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CUSTOMER DETAILS -->
+    <div class="card">
+        <h4 class="text-center mb-3">📋 Customer Details</h4>
+
+        <div class="row">
+            {% for c in customers %}
+            <div class="col-md-4">
+                <div class="customer-card">
+
+                    <!-- Profile Image -->
+                    <div class="text-center">
+                        <img src="{{ url_for('static', filename='uploads/' + c[9]) }}" width="120" height="120">
+                    </div>
+
+                    <h5 class="text-center mt-2">{{ c[2] }}</h5>
+
+                    <p>📱 {{ c[3] }}</p>
+                    <p>📧 {{ c[4] }}</p>
+                    <p>🆔 Aadhaar: {{ c[5] }}</p>
+                    <p>💳 PAN: {{ c[6] }}</p>
+                    <p>📞 Alt: {{ c[7] }}</p>
+                    <p>🏠 {{ c[8] }}</p>
+
+                    <hr>
+
+                    <!-- Documents -->
+                    <div class="row">
+                        <div class="col-6 text-center">
+                            <small>Aadhaar</small>
+                            <img src="{{ url_for('static', filename='uploads/' + c[10]) }}" width="100%">
+                        </div>
+                        <div class="col-6 text-center">
+                            <small>PAN</small>
+                            <img src="{{ url_for('static', filename='uploads/' + c[11]) }}" width="100%">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

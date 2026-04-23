@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Booking Confirmed</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .confirmation-container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        h1 {
+            color: #333;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .booking-status {
+            color: #28a745;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .enjoy-message {
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .emoji-animation {
+            display: inline-block;
+            font-size: 60px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .details-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 16px;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .detail-value {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 150px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary-custom:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-secondary-custom {
+            background: white;
+            color: #667eea;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 150px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary-custom:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            text-decoration: none;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #667eea;
+            pointer-events: none;
+        }
+
+        .reference-note {
+            background-color: #e7f3ff;
+            color: #004085;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #004085;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .reference-note strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .confirmation-container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .enjoy-message {
+                font-size: 20px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary-custom,
+            .btn-secondary-custom {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <!-- Success Icon -->
+        <div class="success-icon">
+            🎉
+        </div>
+
+        <!-- Title -->
+        <h1>Booking Confirmed!</h1>
+
+        <!-- Booking ID Display -->
+        <div style="background: #e8f4f8; padding: 15px; border-radius: 10px; margin: 15px 0; border-left: 4px solid #667eea;">
+            <div style="font-size: 14px; color: #666; margin-bottom: 5px;">📌 Booking ID</div>
+            <div style="font-size: 24px; font-weight: bold; color: #667eea;">#{{ booking_id }}</div>
+        </div>
+
+        <!-- Enjoy Message -->
+        <div class="enjoy-message">
+            Ready to
+            <span class="emoji-animation">🚗</span>
+            <span style="color: #764ba2;">Enjoy the Ride?</span>
+        </div>
+
+        <!-- Safety Tips Section -->
+        <div style="background: linear-gradient(135deg, #fff5e1 0%, #ffe0b2 100%); padding: 20px; border-radius: 15px; margin: 20px 0; border-left: 5px solid #ff9800;">
+            <h5 style="color: #e65100; margin-bottom: 15px;">🛣️ Safe Riding Tips</h5>
+            <div style="text-align: left; color: #333;">
+                <div style="margin: 8px 0;"><strong>✔️</strong> Always wear your seatbelt before driving</div>
+                <div style="margin: 8px 0;"><strong>✔️</strong> Check mirrors and blind spots before changing lanes</div>
+                <div style="margin: 8px 0;"><strong>✔️</strong> Maintain safe distance from other vehicles</div>
+                <div style="margin: 8px 0;"><strong>✔️</strong> Follow traffic rules and speed limits</div>
+                <div style="margin: 8px 0;"><strong>✔️</strong> Avoid using phone while driving</div>
+                <div style="margin: 8px 0;"><strong>✔️</strong> Drive defensively and stay alert</div>
+            </div>
+        </div>
+
+        <!-- Booking Details -->
+        <div class="details-section">
+            <div class="detail-item">
+                <span class="detail-label">📋 Booking Status:</span>
+                <span class="detail-value">Active</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">📞 Support Available:</span>
+                <span class="detail-value">24/7</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">🛡️ Insurance:</span>
+                <span class="detail-value">Included</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">⚡ Ready Status:</span>
+                <span class="detail-value">Go Now!</span>
+            </div>
+        </div>
+
+        <!-- Reference Note -->
+        <div class="reference-note">
+            <strong>📧 Confirmation Email Sent</strong>
+            A detailed booking confirmation has been sent to your registered email. Keep it safe for future reference.
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="/booking/{{ booking_id }}" class="btn-primary-custom">
+                📋 Manage Booking
+            </a>
+            <a href="/dashboard" class="btn-primary-custom">
+                ← Back to Dashboard
+            </a>
+            <a href="/support" class="btn-secondary-custom">
+                Help & Support
+            </a>
+        </div>
+
+        <!-- Thank You Message -->
+        <p style="margin-top: 30px; color: #999; font-size: 14px;">
+            Thank you for choosing our vehicle rental service!<br>
+            <strong style="color: #667eea;">Have a great journey ahead! 🌟</strong>
+        </p>
+    </div>
+
+    <!-- Confetti Animation -->
+    <script>
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#ff7e5f', '#ffd700', '#28a745'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `fall ${2 + Math.random() * 1}s linear`;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Create confetti on page load
+        window.addEventListener('load', () => {
+            createConfetti();
+            // Create more confetti after 500ms
+            setTimeout(createConfetti, 500);
+        });
+    </script>
+</body>
+</html>

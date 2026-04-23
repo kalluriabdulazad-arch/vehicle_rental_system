@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Profile</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+        }
+        .card {
+            border-radius: 15px;
+        }
+        img {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">👤 My Profile</h2>
+
+    {% if user %}
+    <div class="card p-4 bg-dark text-white shadow">
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <img src="{{ url_for('static', filename='uploads/' + user[9]) }}" width="180" class="mb-3">
+                <h4>{{ user[2] }}</h4>
+            </div>
+
+            <div class="col-md-8">
+                <p><strong>📱 Mobile:</strong> {{ user[3] }}</p>
+                <p><strong>📧 Email:</strong> {{ user[4] }}</p>
+                <p><strong>🆔 Aadhaar:</strong> {{ user[5] }}</p>
+                <p><strong>💳 PAN:</strong> {{ user[6] }}</p>
+                <p><strong>📞 Alternate:</strong> {{ user[7] }}</p>
+                <p><strong>🏠 Address:</strong> {{ user[8] }}</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <h4 class="text-center">📂 Documents</h4>
+        <div class="row text-center">
+            <div class="col-md-6">
+                <p>Aadhaar Card</p>
+                <img src="{{ url_for('static', filename='uploads/' + user[10]) }}" width="250">
+            </div>
+            <div class="col-md-6">
+                <p>PAN Card</p>
+                <img src="{{ url_for('static', filename='uploads/' + user[11]) }}" width="250">
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Booking History -->
+    <div class="card mt-4 p-4 shadow">
+        <h4 class="text-center text-dark">🚗 Booking History</h4>
+
+        <div class="table-responsive">
+            <table class="table table-striped mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Price</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in history %}
+                    <tr>
+                        <td>{{ h[0] }}</td>
+                        <td>₹{{ h[1] }}</td>
+                        <td>{{ h[2] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/dashboard" class="btn btn-light">⬅ Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

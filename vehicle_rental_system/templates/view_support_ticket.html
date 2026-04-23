@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Support Ticket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 0;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .ticket-header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .ticket-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .info-item {
+            flex: 1;
+            min-width: 150px;
+        }
+        .info-label {
+            color: #999;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .info-value {
+            color: #333;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .status-open {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-closed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .priority-high {
+            color: #dc3545;
+        }
+        .priority-medium {
+            color: #ffc107;
+        }
+        .priority-low {
+            color: #28a745;
+        }
+        .message-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .replies-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+        .reply {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+        .reply-author {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        .reply-time {
+            color: #999;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        .reply-form {
+            margin-top: 20px;
+        }
+        textarea {
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+        .btn {
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 800px;">
+        <!-- Ticket Header -->
+        <div class="ticket-header">
+            <h2>🎫 Ticket #{{ ticket[0] }}: {{ ticket[2] }}</h2>
+            
+            <div class="ticket-info">
+                <div class="info-item">
+                    <div class="info-label">Status</div>
+                    <div class="info-value">
+                        <span class="badge {% if ticket[4] == 'open' %}bg-warning{% else %}bg-success{% endif %}">
+                            {{ ticket[4].upper() }}
+                        </span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Priority</div>
+                    <div class="info-value priority-{{ ticket[5] }}">
+                        {{ ticket[5].upper() }}
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Created</div>
+                    <div class="info-value">{{ ticket[6] }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Original Message -->
+        <h5>Your Message:</h5>
+        <div class="message-box">
+            {{ ticket[3] }}
+        </div>
+
+        <!-- Replies Section -->
+        <div class="replies-section">
+            <h5>💬 Replies ({{ replies|length }})</h5>
+
+            {% if replies %}
+                {% for reply in replies %}
+                    <div class="reply">
+                        <div class="reply-author">
+                            {% if reply[3] == 'admin' or reply[3] == 'support' %}
+                                👨‍💼 {{ reply[3] }} (Support Team)
+                            {% else %}
+                                👤 {{ reply[3] }}
+                            {% endif %}
+                        </div>
+                        <div>{{ reply[1] }}</div>
+                        <div class="reply-time">{{ reply[2] }}</div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #999; text-align: center; padding: 20px;">
+                    No replies yet. Please wait for support team response.
+                </p>
+            {% endif %}
+
+            {% if ticket[4] == 'open' %}
+                <div class="reply-form">
+                    <h6>📝 Add Your Reply:</h6>
+                    <form id="replyForm">
+                        <textarea class="form-control mb-3" name="reply_text" placeholder="Type your reply here..." rows="4" required></textarea>
+                        <button type="submit" class="btn btn-primary">Send Reply</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="alert alert-info mt-3">
+                    ✅ This ticket is closed. You cannot reply to closed tickets.
+                </div>
+            {% endif %}
+        </div>
+
+        <hr style="margin-top: 30px;">
+        <a href="/support" class="btn btn-secondary">← Back to Support Tickets</a>
+    </div>
+
+    <script>
+        document.getElementById('replyForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+
+            fetch('/support/ticket/{{ ticket[0] }}/reply', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('✅ Reply added!');
+                    location.reload();
+                } else {
+                    alert('❌ ' + data.message);
+                }
+            })
+            .catch(error => {
+                alert('❌ Error: ' + error);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Vehicles</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .vehicle-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .vehicle-card {
+            background-color: #fff;
+            width: 220px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+        }
+        .vehicle-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+        .vehicle-card h3 {
+            margin: 15px 0 10px;
+        }
+        .vehicle-card p {
+            margin: 0 0 15px;
+        }
+        .vehicle-card a {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .vehicle-card a:hover {
+            background-color: #0056b3;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .back-link a {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Available Vehicles</h2>
+
+    {% if vehicles %}
+        <div class="vehicle-container">
+            {% for vehicle in vehicles %}
+            <div class="vehicle-card">
+                <!-- Choose image based on vehicle name -->
+                {% if vehicle[1].lower() == 'car' %}
+                    <img src="{{ url_for('static', filename='car.jpg') }}" alt="Car">
+                {% elif vehicle[1].lower() == 'bike' %}
+                    <img src="{{ url_for('static', filename='bike.jpg') }}" alt="Bike">
+                {% elif vehicle[1].lower() == 'scooter' %}
+                    <img src="{{ url_for('static', filename='scooter.jpg') }}" alt="Scooter">
+                {% else %}
+                    <img src="{{ url_for('static', filename='car.jpg') }}" alt="Vehicle">
+                {% endif %}
+
+                <h3>{{ vehicle[1] }}</h3>
+                <p>Price: ₹{{ vehicle[2] }}</p>
+                <a href="/book/{{ vehicle[0] }}">Book</a>
+            </div>
+            {% endfor %}
+            <div class="container mt-5">
+  <h2 class="text-center mb-4">Vehicles</h2>
+  <div class="row g-4">
+    {% for v in vehicles %}
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="vehicle-card p-3 text-center">
+        <h5>{{ v[1] }}</h5>
+        <p>Price: ₹{{ v[2] }}/24hrs</p>
+        {% if v[3] == 1 %}
+        <a href="/book/{{ v[0] }}" class="btn btn-book w-100">Book Now</a>
+        {% else %}
+        <button class="btn btn-secondary w-100" disabled>Not Available</button>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+        </div>
+    {% else %}
+        <p style="text-align:center;">No vehicles available right now.</p>
+    {% endif %}
+
+    <div class="back-link">
+        <a href="/dashboard">Back to Dashboard</a>
+    </div>
+</body>
+</html>

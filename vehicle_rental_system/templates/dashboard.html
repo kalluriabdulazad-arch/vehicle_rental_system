@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(to right, #667eea, #764ba2) !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 600;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Header */
+        .header-section {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-section h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Vehicle Category */
+        .category-section {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+        }
+
+        /* Vehicle Card */
+        .vehicle-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .vehicle-image {
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .vehicle-card:hover .vehicle-image img {
+            transform: scale(1.1);
+        }
+
+        .vehicle-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #667eea;
+        }
+
+        .vehicle-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pickup-hint {
+            font-size: 0.87rem;
+            color: #d9534f;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .pickup-locations {
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .pickup-locations ul {
+            list-style: disc;
+            margin: 3px 0 0 16px;
+            padding: 0;
+            max-height: 70px;
+            overflow: auto;
+        }
+
+        .pickup-locations li {
+            margin-bottom: 2px;
+        }
+
+        .vehicle-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .vehicle-type {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .vehicle-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .price-label {
+            color: #999;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .btn-book:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-disabled {
+            background: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .btn-disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-section h2 {
+                font-size: 2rem;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+            }
+
+            .vehicle-image {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand">🚗 Vehicle Rental System</a>
+            <div class="ms-auto d-flex gap-3">
+                <a href="/history" class="nav-link">📅 History</a>
+                <a href="/support" class="nav-link">🆘 Support</a>
+                <a href="/admin" class="nav-link">⚙️ Admin</a>
+                <a href="/logout" class="nav-link">🚪 Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="header-section">
+        <h2>🚙 Available Vehicles</h2>
+        <p>Choose the perfect vehicle for your journey</p>
+    </div>
+
+    <div class="container">
+        <!-- CARS SECTION -->
+        <div class="category-section">
+            <div class="category-title">
+                <span class="category-icon">🚗</span>
+                Cars - ₹5000/day
+            </div>
+            <div class="row">
+                {% set cars = vehicles | selectattr('2', 'equalto', 5000) | list %}
+                {% for vehicle in cars %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="vehicle-card">
+                        <div class="vehicle-image">
+                            <img src="{{ url_for('static', filename='images/' + vehicle[1].lower().replace(' ', '_') + '.jpg') }}" 
+                                 onerror="this.src='{{ url_for('static', filename='images/car.jpg') }}'" alt="{{ vehicle[1] }}">
+                            <span class="vehicle-badge">{{ vehicle[0] }}</span>
+                        </div>
+                        <div class="vehicle-info">
+                            <div class="pickup-hint">🚚 Self Pickup Only</div>
+                            <div class="pickup-locations">
+                                Pickup location options:
+                                <ul>
+                                    {% for loc in pickup_locations %}
+                                        <li>{{ loc[1] }} ({{ loc[2] }}, {{ loc[3] }})</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="vehicle-name">{{ vehicle[1] }}</div>
+                            <div class="vehicle-type">4-Seater Vehicle</div>
+                            <div>
+                                <div class="price-label">Price per day</div>
+                                <div class="vehicle-price">₹{{ vehicle[2] }}</div>
+                            </div>
+                            {% if vehicle[3] == 1 %}
+                                <a href="/book/{{ vehicle[0] }}" class="btn-book">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </a>
+                            {% else %}
+                                <button class="btn-book btn-disabled" disabled>
+                                    <i class="fas fa-ban"></i> Not Available
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- BIKES SECTION -->
+        <div class="category-section">
+            <div class="category-title">
+                <span class="category-icon">🏍️</span>
+                Bikes - ₹3000/day
+            </div>
+            <div class="row">
+                {% set bikes = vehicles | selectattr('2', 'equalto', 3000) | list %}
+                {% for vehicle in bikes %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="vehicle-card">
+                        <div class="vehicle-image">
+                            <img src="{{ url_for('static', filename='images/' + vehicle[1].lower().replace(' ', '_') + '.jpg') }}" 
+                                 onerror="this.src='{{ url_for('static', filename='images/bike.jpg') }}'" alt="{{ vehicle[1] }}">
+                            <span class="vehicle-badge">{{ vehicle[0] }}</span>
+                        </div>
+                        <div class="vehicle-info">
+                            <div class="pickup-hint">🚚 Self Pickup Only</div>
+                            <div class="pickup-locations">
+                                Pickup location options:
+                                <ul>
+                                    {% for loc in pickup_locations %}
+                                        <li>{{ loc[1] }} ({{ loc[2] }}, {{ loc[3] }})</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="vehicle-name">{{ vehicle[1] }}</div>
+                            <div class="vehicle-type">2-Seater Bike</div>
+                            <div>
+                                <div class="price-label">Price per day</div>
+                                <div class="vehicle-price">₹{{ vehicle[2] }}</div>
+                            </div>
+                            {% if vehicle[3] == 1 %}
+                                <a href="/book/{{ vehicle[0] }}" class="btn-book">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </a>
+                            {% else %}
+                                <button class="btn-book btn-disabled" disabled>
+                                    <i class="fas fa-ban"></i> Not Available
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- SCOOTERS SECTION -->
+        <div class="category-section">
+            <div class="category-title">
+                <span class="category-icon">🛵</span>
+                Scooters - ₹1500/day
+            </div>
+            <div class="row">
+                {% set scooters = vehicles | selectattr('2', 'equalto', 1500) | list %}
+                {% for vehicle in scooters %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="vehicle-card">
+                        <div class="vehicle-image">
+                            <img src="{{ url_for('static', filename='images/' + vehicle[1].lower().replace(' ', '_') + '.jpg') }}" 
+                                 onerror="this.src='{{ url_for('static', filename='images/scooter.jpg') }}'" alt="{{ vehicle[1] }}">
+                            <span class="vehicle-badge">{{ vehicle[0] }}</span>
+                        </div>
+                        <div class="vehicle-info">
+                            <div class="pickup-hint">🚚 Self Pickup Only</div>
+                            <div class="pickup-locations">
+                                Pickup location options:
+                                <ul>
+                                    {% for loc in pickup_locations %}
+                                        <li>{{ loc[1] }} ({{ loc[2] }}, {{ loc[3] }})</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="vehicle-name">{{ vehicle[1] }}</div>
+                            <div class="vehicle-type">2-Seater Scooter</div>
+                            <div>
+                                <div class="price-label">Price per day</div>
+                                <div class="vehicle-price">₹{{ vehicle[2] }}</div>
+                            </div>
+                            {% if vehicle[3] == 1 %}
+                                <a href="/book/{{ vehicle[0] }}" class="btn-book">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </a>
+                            {% else %}
+                                <button class="btn-book btn-disabled" disabled>
+                                    <i class="fas fa-ban"></i> Not Available
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <br><br>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Support</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 0;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .ticket-card {
+            border-left: 5px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        .ticket-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .status-open {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-closed {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .priority-high {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .priority-medium {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        .priority-low {
+            color: #28a745;
+            font-weight: bold;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .btn-create {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .btn-create:hover {
+            color: white;
+            transform: scale(1.05);
+        }
+        .no-tickets {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 800px;">
+        <h1>🎫 Customer Support</h1>
+
+        <button class="btn btn-create" onclick="location.href='/support/create'">➕ Create New Ticket</button>
+
+        {% if tickets %}
+            {% for ticket in tickets %}
+                <div class="ticket-card">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5>{{ ticket[1] }}</h5>
+                            <p style="color: #666; margin: 0;">Ticket #{{ ticket[0] }}</p>
+                        </div>
+                        <div class="col-md-4" style="text-align: right;">
+                            <span class="{% if ticket[2] == 'open' %}status-open{% else %}status-closed{% endif %}">
+                                {{ ticket[2].upper() }}
+                            </span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="priority-{{ ticket[4] }}">
+                            📌 {{ ticket[4].upper() }} Priority
+                        </span>
+                        <span style="color: #999; margin-left: 15px;">📅 {{ ticket[3] }}</span>
+                    </div>
+                    <button class="btn btn-sm btn-info mt-2" onclick="location.href='/support/ticket/{{ ticket[0] }}'">
+                        View Details →
+                    </button>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-tickets">
+                <p style="font-size: 18px;">📭 No support tickets yet</p>
+                <button class="btn btn-create" onclick="location.href='/support/create'">Create Your First Ticket</button>
+            </div>
+        {% endif %}
+
+        <hr style="margin-top: 40px; margin-bottom: 20px;">
+        <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+
+    </div>
+</body>
+</html>

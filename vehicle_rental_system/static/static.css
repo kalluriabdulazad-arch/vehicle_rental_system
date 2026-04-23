@@ -1,0 +1,210 @@
+/* Registration Page */
+body.register-page {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-container {
+    display: flex;
+    width: 80%;
+    max-width: 1000px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Left Side */
+.register-left {
+    flex: 1;
+    background: linear-gradient(to bottom right, #ff7e5f, #feb47b);
+    color: #fff;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.register-left h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.register-left .quote {
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.register-left img {
+    max-width: 80%;
+    border-radius: 15px;
+}
+
+/* Right Side */
+.register-right {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.register-right h2 {
+    margin-bottom: 30px;
+    color: #333;
+    text-align: center;
+}
+
+.register-right form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.register-right input {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.register-right input:focus {
+    border-color: #007bff;
+}
+
+.register-right button {
+    padding: 12px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.register-right button:hover {
+    background-color: #0056b3;
+}
+
+.register-right .login-link {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.register-right .login-link a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.register-right .login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media screen and (max-width: 900px) {
+    .register-container {
+        flex-direction: column;
+    }
+
+    .register-left, .register-right {
+        flex: none;
+        width: 100%;
+        padding: 30px;
+    }
+
+    .register-left img {
+        max-width: 60%;
+    }
+   /* Booking Page Form Vertical Layout */
+.booking-form-section {
+    background-color: rgba(255,255,255,0.95);
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking-form label {
+    font-weight: bold;
+}
+
+.booking-form input, .booking-form select, .booking-form button {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.booking-form input:focus, .booking-form select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.booking-form button {
+    background-color: #28a745;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.booking-form button:hover {
+    background-color: #218838;
+}
+
+#totalPrice {
+    font-weight: bold;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+    .booking-form-section {
+        margin: 20px;
+        padding: 20px;
+    }
+    body {
+  font-family: Arial;
+}
+
+.vehicle-card {
+  transition: 0.3s;
+}
+.vehicle-card:hover {
+  transform: scale(1.05);
+}
+.mobile-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: black;
+  display: flex;
+  justify-content: space-around;
+}
+.mobile-nav a {
+  color: white;
+  font-size: 20px;
+}
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Rental - Home</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    font-family: Arial;
+    overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+/* 🔥 PULSE BUTTON */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,193,7,0.7);}
+    70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(255,193,7,0);}
+    100% { transform: scale(1); }
+}
+
+.btn-pulse {
+    animation: pulse 1.5s infinite;
+    border-radius: 50px;
+    font-weight: bold;
+}
+
+/* 🚗 CAR ANIMATION */
+.car {
+    position: absolute;
+    bottom: 40px;
+    left: -200px;
+    font-size: 50px;
+    animation: drive 6s linear infinite;
+    transform: scaleX(-1);
+}
+
+@keyframes drive {
+    0% { left: -200px; }
+    100% { left: 100%; }
+}
+
+/* LOGIN MODAL */
+.modal-content {
+    border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark">
+<div class="container">
+    <span class="navbar-brand">🚗 Vehicle Rental</span>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Rent Your Favorite Vehicle</h1>
+    <p>Cars, Bikes, Scooters available anytime</p>
+
+    <!-- BUTTON -->
+    <button class="btn btn-warning btn-lg px-4 btn-pulse" data-bs-toggle="modal" data-bs-target="#loginModal">
+        🚗 Book Now
+    </button>
+</section>
+
+<!-- 🚗 MOVING CAR -->
+<div class="car">🚗</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal">
+<div class="modal-dialog">
+<div class="modal-content">
+
+    <div class="modal-header">
+        <h5 class="modal-title">Login</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        <form method="POST" action="/login">
+            <input type="text" name="username" class="form-control mb-3" placeholder="Username" required>
+            <input type="password" name="password" class="form-control mb-3" placeholder="Password" required>
+
+            <button class="btn btn-success w-100">Login</button>
+        </form>
+    </div>
+
+    <div class="text-center p-3">
+        <small>New user? <a href="/register">Register here</a></small>
+    </div>
+
+</div>
+</div>
+</div>
+
+<footer class="bg-dark text-white text-center p-2 mt-4">
+&copy; 2026 Vehicle Rental
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
